@@ -142,6 +142,11 @@ $ pnpm run test:e2e:down
     docker exec tracker-redis redis-cli GEOPOS "active_trackers" "esp32:001"
     ```
 
+    With authentication:
+    ```bash
+    docker exec -e REDISCLI_AUTH="REDIS_PASSWORD" tracker-redis redis-cli HGETALL "device:esp32:001:location"
+    ```
+
 3. Send command (publish)
 
     ```bash
