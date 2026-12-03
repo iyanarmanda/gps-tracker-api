@@ -15,7 +15,9 @@ Database & Client:
 
 - [Mosquitto](https://mosquitto.org/)
 - [Redis](https://redis.io/)
+
 *or*
+
 - [Docker](https://www.docker.com/)
 
 ## Project setup
@@ -35,7 +37,7 @@ Drizzle ORM configuration:
 $ pnpm run db:push
 
 # manual migration
-$ pnpm drizzle-kit generate
+$ pnpm run db:generate
 $ pnpm run db:migrate
 ```
 
@@ -67,7 +69,7 @@ $ pnpm run start:dev
 # build
 $ pnpm run build
 
-# production mode
+# production mode, (create .env.production file first)
 $ pnpm run start:prod
 ```
 
@@ -140,6 +142,11 @@ $ pnpm run test:e2e:down
     docker exec tracker-redis redis-cli GEOPOS "active_trackers" "esp32:001"
     ```
 
+    With authentication:
+    ```bash
+    docker exec -e REDISCLI_AUTH="REDIS_PASSWORD" tracker-redis redis-cli HGETALL "device:esp32:001:location"
+    ```
+
 3. Send command (publish)
 
     ```bash
@@ -166,4 +173,8 @@ $ pnpm run format
 # type-check
 $ pnpm run check
 ```
+
+## Local Production Setup
+
+See the local production setup [here](https://github.com/iyanarmanda/gps-tracker-api/blob/feat/security-hardening/doc/local-production.md).
 
