@@ -1,0 +1,57 @@
+@startuml
+title C4 Level 4 (Code) - NestJS Backend Class Diagram
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 40
+
+class AuthController <<Controller>> {
+  + check(req: AuthenticatedFastifyRequest): { ... }
+  + login(dto: LoginDto, reply: FastifyReply): Promise<{ ... }>
+  + logout(reply: FastifyReply): { ... }
+}
+
+class AuthService <<Injectable>> {
+  + validateCredentials(username: string, password: string): Promise<JwtUserPayload>
+  + signAccessToken(payload: JwtUserPayload): Promise<string>
+}
+
+class DevicesController <<Controller>> {
+  + findAll(): Promise<{ ... }[]>
+  + streamDevices(): Observable<MessageEvent>
+  + sendCommand(espId: string, dto: SendCommandDto): Promise<{ ... }>
+}
+
+class DevicesRepository <<Injectable>> {
+  + findAll(): Promise<{ ... }[]>
+  + findByEspId(espId: string): Promise<{ ... } | undefined>
+  + updateCommandState(espId: string, data: UpdateDeviceStateInput): Promise<{ ... }>
+  + getLocationsByEspIds(espIds: string[]): Promise<Map<string, DeviceLocationSnapshot | null>>
+  + syncRedisState(espId: string, isActive: boolean, unixTimestamp: number): Promise<void>
+  + updateTelemetryLocation(data: UpdateTelemetryLocationInput): Promise<void>
+}
+
+class DevicesService <<Injectable>> {
+  + getDeviceStream(): Observable<MessageEvent>
+  + findAll(): Promise<{ ... }[]>
+  + recordTelemetry(payload: TelemetryPayloadDto): Promise<void>
+  + sendCommand(espId: string, dto: SendCommandDto): Promise<{ ... }>
+}
+
+class TelemetryController <<Controller>> {
+  + handleTelemetry(payload: TelemetryPayloadDto): Promise<void>
+}
+
+class TelemetryService <<Injectable>> {
+  + saveTelemetry(payload: TelemetryPayloadDto): Promise<void>
+}
+
+AuthController --> AuthService : injects
+DevicesController --> DevicesService : injects
+DevicesService --> DevicesRepository : injects
+TelemetryController --> TelemetryService : injects
+TelemetryService --> DevicesService : injects
+AuthService -[hidden]down- DevicesController
+
+@enduml

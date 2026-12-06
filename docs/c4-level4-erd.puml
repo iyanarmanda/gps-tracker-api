@@ -1,0 +1,18 @@
+@startuml
+title C4 Level 4 (Code) - SQLite Physical ERD
+hide circle
+skinparam linetype ortho
+
+entity "devices" as devices {
+  * id : INTEGER <<PK>>
+  --
+  * esp_id : TEXT
+  * name : TEXT
+  * is_active : INTEGER
+  * interval : INTEGER
+    activated_at : INTEGER
+  * created_at : INTEGER
+}
+
+
+@enduml

@@ -24,8 +24,8 @@ sudo certbot certonly --manual --preferred-challenges dns -d mqtt.domain.com
 Certbot will provide a DNS `TXT` record to register on Cloudflare. Once propagated, continue the prompt to generate the certificate and private key, then copy them to `./mosquitto/certs/`:
 
 ```sh
-sudo cp /etc/letsencrypt/live/[mqtt.domain.com/fullchain.pem](https://mqtt.domain.com/fullchain.pem) ./mosquitto/certs/
-sudo cp /etc/letsencrypt/live/[mqtt.domain.com/privkey.pem](https://mqtt.domain.com/privkey.pem) ./mosquitto/certs/
+sudo cp /etc/letsencrypt/live/mqtt.domain.com/fullchain.pem ./mosquitto/certs/
+sudo cp /etc/letsencrypt/live/mqtt.domain.com/privkey.pem ./mosquitto/certs/
 ```
 
 Set ownership to the Mosquitto container user (`UID:GID 1883`) and restrict private key permissions:
