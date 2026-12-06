@@ -12,5 +12,11 @@ export default function globalSetup(): void {
     }
   }
 
-  execSync('pnpm drizzle-kit push', { stdio: 'inherit' });
+  execSync('pnpm drizzle-kit push', {
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      NODE_ENV: 'test',
+    },
+  });
 }

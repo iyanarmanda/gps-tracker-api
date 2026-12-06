@@ -4,6 +4,7 @@ import { defineConfig } from 'drizzle-kit';
 const ENV_FILE_MAP: Record<string, string> = {
   production: '.env.production',
   development: '.env',
+  test: '.env.test',
 };
 
 config({
